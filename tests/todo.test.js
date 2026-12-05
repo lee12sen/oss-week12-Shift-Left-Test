@@ -54,4 +54,24 @@ describe('Todo App', () => {
       expect(todoList.getTodoById(999)).toBeUndefined();
     });
   });
+
+  describe('updateTodo', () => {
+    test('updates the title of the given todo', () => {
+      todoList.addTodo('원래 제목');
+      const updated = todoList.updateTodo(1, '수정된 제목');
+      expect(updated).toEqual({ id: 1, title: '수정된 제목', completed: false });
+      expect(todoList.getTodoById(1).title).toBe('수정된 제목');
+    });
+
+    test('does not change other todos', () => {
+      todoList.addTodo('첫 번째');
+      todoList.addTodo('두 번째');
+      todoList.updateTodo(1, '수정됨');
+      expect(todoList.getTodoById(2).title).toBe('두 번째');
+    });
+
+    test('throws for a non-existent id', () => {
+      expect(() => todoList.updateTodo(999, '없음')).toThrow('Todo not found');
+    });
+  });
 });
