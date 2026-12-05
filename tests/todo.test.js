@@ -19,4 +19,19 @@ describe('Todo App', () => {
       expect(second.id).toBe(2);
     });
   });
+
+    describe('getTodos', () => {
+    test('returns empty array initially', () => {
+      expect(todoList.getTodos()).toEqual([]);
+    });
+
+    test('returns all added todos', () => {
+      todoList.addTodo('첫 번째');
+      todoList.addTodo('두 번째');
+      expect(todoList.getTodos()).toEqual([
+        { id: 1, title: '첫 번째', completed: false },
+        { id: 2, title: '두 번째', completed: false },
+      ]);
+    });
+  });
 });
