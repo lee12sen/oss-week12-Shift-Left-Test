@@ -93,4 +93,26 @@ describe('Todo App', () => {
       expect(() => todoList.toggleTodo(999)).toThrow('Todo not found');
     });
   });
+
+  describe('deleteTodo', () => {
+    test('removes the todo with the given id and returns it', () => {
+      todoList.addTodo('첫 번째');
+      todoList.addTodo('두 번째');
+      const deleted = todoList.deleteTodo(1);
+      expect(deleted).toEqual({ id: 1, title: '첫 번째', completed: false });
+      expect(todoList.getTodos()).toEqual([{ id: 2, title: '두 번째', completed: false }]);
+    });
+
+    test('does not reuse ids after deletion', () => {
+      todoList.addTodo('첫 번째');
+      todoList.addTodo('두 번째');
+      todoList.deleteTodo(2);
+      const added = todoList.addTodo('세 번째');
+      expect(added.id).toBe(3);
+    });
+
+    test('throws for a non-existent id', () => {
+      expect(() => todoList.deleteTodo(999)).toThrow('Todo not found');
+    });
+  });
 });
