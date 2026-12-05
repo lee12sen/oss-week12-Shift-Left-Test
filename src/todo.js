@@ -27,5 +27,14 @@ export function createTodoList() {
       todo.title = title;
       return todo;
     },
+
+    toggleTodo(id) {
+      const todo = findTodo(id);
+      if (!todo) {
+        throw new Error('Todo not found');
+      }
+      todo.completed = !todo.completed;
+      return todo;
+    },
   };
 }
