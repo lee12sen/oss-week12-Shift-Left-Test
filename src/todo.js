@@ -12,5 +12,9 @@ export function createTodoList() {
     getTodos() {
       return [...todos];
     },
+
+    getTodoById(id) {
+      return todos.find((todo) => todo.id === id);
+    },
   };
 }
