@@ -8,5 +8,9 @@ export function createTodoList() {
       todos.push(todo);
       return todo;
     },
+
+    getTodos() {
+      return todos;
+    },
   };
 }
