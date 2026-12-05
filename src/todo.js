@@ -38,5 +38,14 @@ export function createTodoList() {
       todo.completed = !todo.completed;
       return todo;
     },
+
+    deleteTodo(id) {
+      const index = todos.findIndex((todo) => todo.id === id);
+      if (index === -1) {
+        throw new Error('Todo not found');
+      }
+      const [deleted] = todos.splice(index, 1);
+      return deleted;
+    },
   };
 }
