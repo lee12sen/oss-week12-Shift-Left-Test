@@ -20,7 +20,7 @@ describe('Todo App', () => {
     });
   });
 
-    describe('getTodos', () => {
+  describe('getTodos', () => {
     test('returns empty array initially', () => {
       expect(todoList.getTodos()).toEqual([]);
     });
@@ -32,6 +32,13 @@ describe('Todo App', () => {
         { id: 1, title: '첫 번째', completed: false },
         { id: 2, title: '두 번째', completed: false },
       ]);
+    });
+
+    test('returns a copy so external changes do not affect the list', () => {
+      todoList.addTodo('원본');
+      const result = todoList.getTodos();
+      result.push({ id: 99, title: '외부 추가', completed: false });
+      expect(todoList.getTodos()).toHaveLength(1);
     });
   });
 });
