@@ -16,5 +16,14 @@ export function createTodoList() {
     getTodoById(id) {
       return todos.find((todo) => todo.id === id);
     },
+
+    updateTodo(id, title) {
+      const todo = todos.find((todo) => todo.id === id);
+      if (!todo) {
+        throw new Error('Todo not found');
+      }
+      todo.title = title;
+      return todo;
+    },
   };
 }
