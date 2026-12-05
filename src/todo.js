@@ -1,16 +1,16 @@
 export function createTodoList() {
-  const todos = [];
-  let nextId = 1;
+    const todos = [];
+    let nextId = 1;
 
-  return {
-    addTodo(title) {
-      const todo = { id: nextId++, title, completed: false };
-      todos.push(todo);
-      return todo;
-    },
+    return {
+        addTodo(title) {
+            const todo = { id: nextId++, title, completed: false };
+            todos.push(todo);
+            return todo;
+        },
 
-    getTodos() {
-      return todos;
-    },
-  };
+        getTodos() {
+            return [...todos];
+        },
+    };
 }
