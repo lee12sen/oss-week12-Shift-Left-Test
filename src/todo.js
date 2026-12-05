@@ -1,9 +1,10 @@
 export function createTodoList() {
   const todos = [];
+  let nextId = 1;
 
   return {
     addTodo(title) {
-      const todo = { id: todos.length + 1, title, completed: false };
+      const todo = { id: nextId++, title, completed: false };
       todos.push(todo);
       return todo;
     },
