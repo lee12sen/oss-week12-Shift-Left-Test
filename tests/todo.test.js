@@ -41,4 +41,17 @@ describe('Todo App', () => {
       expect(todoList.getTodos()).toHaveLength(1);
     });
   });
+
+  describe('getTodoById', () => {
+    test('returns the todo with the given id', () => {
+      todoList.addTodo('첫 번째');
+      todoList.addTodo('두 번째');
+      expect(todoList.getTodoById(2)).toEqual({ id: 2, title: '두 번째', completed: false });
+    });
+
+    test('returns undefined for a non-existent id', () => {
+      todoList.addTodo('첫 번째');
+      expect(todoList.getTodoById(999)).toBeUndefined();
+    });
+  });
 });
