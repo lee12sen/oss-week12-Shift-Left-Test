@@ -74,4 +74,23 @@ describe('Todo App', () => {
       expect(() => todoList.updateTodo(999, '없음')).toThrow('Todo not found');
     });
   });
+
+  describe('toggleTodo', () => {
+    test('marks an incomplete todo as completed', () => {
+      todoList.addTodo('할 일');
+      const toggled = todoList.toggleTodo(1);
+      expect(toggled.completed).toBe(true);
+    });
+
+    test('marks a completed todo as incomplete when toggled again', () => {
+      todoList.addTodo('할 일');
+      todoList.toggleTodo(1);
+      const toggled = todoList.toggleTodo(1);
+      expect(toggled.completed).toBe(false);
+    });
+
+    test('throws for a non-existent id', () => {
+      expect(() => todoList.toggleTodo(999)).toThrow('Todo not found');
+    });
+  });
 });
