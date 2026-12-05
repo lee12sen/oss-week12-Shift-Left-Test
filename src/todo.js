@@ -2,6 +2,8 @@ export function createTodoList() {
   const todos = [];
   let nextId = 1;
 
+  const findTodo = (id) => todos.find((todo) => todo.id === id);
+
   return {
     addTodo(title) {
       const todo = { id: nextId++, title, completed: false };
@@ -14,11 +16,11 @@ export function createTodoList() {
     },
 
     getTodoById(id) {
-      return todos.find((todo) => todo.id === id);
+      return findTodo(id);
     },
 
     updateTodo(id, title) {
-      const todo = todos.find((todo) => todo.id === id);
+      const todo = findTodo(id);
       if (!todo) {
         throw new Error('Todo not found');
       }
